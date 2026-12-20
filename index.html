@@ -2058,7 +2058,7 @@
     return `<div class="points">${series.scoring.map(item=>`<button class="point-btn series-score-btn" data-action="series-score" data-key="${key}" data-points="${item.points}" data-score-type="${item.id}" ${disabled?'disabled':''}>＋ ${translateText(item.label)} · ${item.points}</button>`).join('')}</div>`;
   }
 
-  const clone = value => JSON.parse(JSON.stringify(value));
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
   const gameModes = ['free', 'tournament', 'worldTournament', 'worldTitleChallenge', 'teams', 'teamTournament', 'championTournament'];
   const modeLabel = mode => ({ free: 'Batalha livre', league: 'Modo Liga', tournament: 'Campeonato individual', worldTournament: 'Campeonato Mundial', worldTitleChallenge: 'Desafio pelo título mundial', worldRanking: 'Ranking Mundial', globalRanking: 'Ranking Global', teams: 'Batalha de equipes', teamTournament: 'Campeonato de equipes', championTournament: 'Torneio do Campeão', developers: 'Desenvolvedores do aplicativo' }[mode] || 'Batalha');
   const goal = () => Math.max(1, Math.floor(Number(targetInput.value) || Number(state.target) || 1));

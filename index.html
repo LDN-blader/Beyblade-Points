@@ -978,6 +978,9 @@
   const activeAudioContexts = new Set();
   let victoryAudioContext = null, worldPodiumSequence = null, worldPodiumTimer = null;
   try { sfxEnabled = localStorage.getItem('beyblade-points-sfx') !== 'false'; } catch (_) {}
+  const isSavedRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
+  const cleanSavedPeople = value => Array.isArray(value) ? value.filter(isSavedRecord) : [];
+  const validModes = ['free', 'tournament', 'worldTournament', 'worldTitleChallenge', 'worldRanking', 'globalRanking', 'teams', 'teamTournament', 'championTournament', 'league', 'history', 'stats', 'developers'];
   try {
     let raw = localStorage.getItem(KEY);
     if (!raw) for (const oldKey of OLD_KEYS) { raw = localStorage.getItem(oldKey); if (raw) break; }
@@ -985,12 +988,19 @@
       const saved = JSON.parse(raw);
       savedTournamentScoringModePresent = saved.tournamentScoringMode === 'manual' || saved.tournamentScoringMode === 'automatic';
       state = { ...state, ...saved };
-      state.players = Array.isArray(saved.players) ? saved.players : [];
-      state.teams = Array.isArray(saved.teams) ? saved.teams : emptyTeams();
-      state.teamPool = Array.isArray(saved.teamPool) ? saved.teamPool : [];
+      state.players = cleanSavedPeople(saved.players);
+      state.teams = Array.isArray(saved.teams) ? saved.teams.filter(isSavedRecord).map(team => ({ ...team, members: cleanSavedPeople(team.members) })) : emptyTeams();
+      state.teamPool = cleanSavedPeople(saved.teamPool);
       state.rounds = Array.isArray(saved.rounds) ? saved.rounds : [];
-      state.history = Array.isArray(saved.history) ? saved.history : [];
+      state.history = Array.isArray(saved.history) ? saved.history.filter(isSavedRecord) : [];
       state.winStreaks = Array.isArray(saved.winStreaks) ? saved.winStreaks.filter(x=>x&&x.key).map(x=>({key:String(x.key),current:Math.max(0,Number(x.current)||0),best:Math.max(0,Number(x.best)||0)})) : [];
+      // Ignore malformed records individually so legacy/corrupt entries cannot stop app startup.
+      const isSavedRecord = value => !!value && typeof value === 'object' && !Array.isArray(value);
+      const cleanSavedPeople = value => Array.isArray(value) ? value.filter(isSavedRecord) : [];
+      state.players = cleanSavedPeople(state.players);
+      state.teams = Array.isArray(state.teams) ? state.teams.filter(isSavedRecord).map(team => ({ ...team, members: cleanSavedPeople(team.members) })) : emptyTeams();
+      state.teamPool = cleanSavedPeople(state.teamPool);
+      state.history = Array.isArray(state.history) ? state.history.filter(isSavedRecord) : [];
     }
   } catch (_) { state.teams = emptyTeams(); state.players = []; state.history = []; }
   state.worldChampion = normalizeWorldProfile(state.worldChampion);
@@ -1000,7 +1010,7 @@
   state.worldRankingComplete = state.worldRankingComplete === true;
   state.worldTitleChallenge = normalizeWorldTitleChallenge(state.worldTitleChallenge);
   if (state.mode === 'worldTitleChallenge' && !state.worldTitleChallenge) state.mode = 'worldRanking';
-  if (!['free', 'tournament', 'worldTournament', 'worldTitleChallenge', 'worldRanking', 'globalRanking', 'teams', 'teamTournament', 'championTournament', 'league', 'history', 'developers'].includes(state.mode)) state.mode = 'free';
+  if (!validModes.includes(state.mode)) state.mode = 'free';
   state.target = Math.max(1, Math.floor(Number(state.target) || 5));
   state.teamSize = [2, 3, 4].includes(Number(state.teamSize)) ? Number(state.teamSize) : 2;
   state.leagueSeasons = Array.isArray(state.leagueSeasons) ? state.leagueSeasons.slice(0, 30).map(normalizeLeagueSeason).filter(Boolean) : [];
@@ -2011,14 +2021,14 @@
     activeSeriesId = seriesId; state.seriesId = seriesId;
     const saved = seriesPartitions[seriesId];
     if (saved && typeof saved === 'object') {
-      state.players=Array.isArray(saved.players)?clone(saved.players):[];
-      state.teams=Array.isArray(saved.teams)?clone(saved.teams):emptyTeams();
-      state.teamPool=Array.isArray(saved.teamPool)?clone(saved.teamPool):[];
+      state.players=cleanSavedPeople(saved.players).map(person=>clone(person));
+      state.teams=Array.isArray(saved.teams)?saved.teams.filter(isSavedRecord).map(team=>({...clone(team),members:cleanSavedPeople(team.members).map(person=>clone(person))})):emptyTeams();
+      state.teamPool=cleanSavedPeople(saved.teamPool).map(person=>clone(person));
       state.teamSize=[2,3,4].includes(Number(saved.teamSize))?Number(saved.teamSize):2;
       state.teamAssignmentMode=saved.teamAssignmentMode==='random'?'random':'manual';
       state.teamDraftIds=Array.isArray(saved.teamDraftIds)?clone(saved.teamDraftIds):initialRandomTeams.slice();
       state.teamDrawReady=saved.teamDrawReady===true;
-      state.mode=['free','tournament','league','worldTournament','worldTitleChallenge','worldRanking','globalRanking','teams','teamTournament','championTournament','history','developers'].includes(saved.mode)?saved.mode:'free';
+      state.mode=validModes.includes(saved.mode)?saved.mode:'free';
       state.target=Math.max(1,Math.floor(Number(saved.target)||seriesDefaultGoal(seriesId)));
       state.rounds=Array.isArray(saved.rounds)?clone(saved.rounds):[];state.champion=saved.champion??null;state.runnerUp=saved.runnerUp??null;
       state.thirdPlaceMatch=clone(saved.thirdPlaceMatch||null);state.finalRanking=clone(saved.finalRanking||[]);

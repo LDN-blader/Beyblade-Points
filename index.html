@@ -802,14 +802,19 @@
     #introSplash .skip-intro-button:active{transform:translateX(-50%) scale(.96)}
 
     body.app-started .settings-gear{position:fixed;top:12px;right:12px;z-index:1500;pointer-events:auto}
-</style>
-<link rel="manifest" href="./manifest.webmanifest">
+
+    .card.win-streak-blue{border-color:rgba(65,169,255,.45);box-shadow:0 0 calc(6px + var(--streak-level)*2px) rgba(48,152,255,.45),inset 0 0 8px rgba(44,144,255,.15)}.card.win-streak-red{border-color:#ff3449;box-shadow:0 0 16px rgba(255,36,64,.76),inset 0 0 10px rgba(255,36,64,.28);animation:streakRedGlow 1.2s ease-in-out infinite alternate}.card.win-streak-purple{border-color:#c45aff;box-shadow:0 0 22px rgba(180,66,255,.92),inset 0 0 14px rgba(180,66,255,.4);animation:streakPurpleGlow .9s ease-in-out infinite alternate}.win-streak-label{margin:5px 0;padding:4px 8px;border-radius:999px;width:max-content;max-width:100%;font-size:.69rem;font-weight:900}.win-streak-label-blue{color:#9cd6ff;background:#1786f433}.win-streak-label-red{color:#ffadb9;background:#ff294a2e}.win-streak-label-purple{color:#e3b0ff;background:#bb39ff33}@keyframes streakRedGlow{to{box-shadow:0 0 20px rgba(255,36,64,.98),inset 0 0 13px rgba(255,36,64,.4)}}@keyframes streakPurpleGlow{to{box-shadow:0 0 27px rgba(180,66,255,1),inset 0 0 18px rgba(180,66,255,.55)}}.statistics-intro p,.statistics-storage-note{color:#d4c2df;font-size:.77rem;line-height:1.5}.statistics-panel{margin-top:12px}.statistics-panel h3{margin:0 0 10px;color:#efdafa;font-size:.9rem}.stats-table-wrap{width:100%;overflow-x:auto;border:1px solid #513866;border-radius:10px}.stats-table{width:100%;min-width:630px;border-collapse:collapse;font-size:.72rem}.stats-table th,.stats-table td{padding:9px 8px;border-bottom:1px solid #ffffff14;text-align:center;white-space:nowrap}.stats-table thead th{background:#a83dff1a;color:#dcbaff}.stats-table tbody th{text-align:left;color:#fff}.stats-table tbody tr:last-child th,.stats-table tbody tr:last-child td{border-bottom:0}.stats-empty{color:#c5b3d1;font-size:.75rem}
+
+  .revanche-choice{display:grid;gap:10px;margin-top:14px}.revanche-choice[hidden]{display:none!important}.revanche-question{color:#fff0bd;font-weight:900;font-size:.98rem;line-height:1.45}.revanche-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.revanche-actions button{min-height:46px;flex:1 1 190px}.ranking-win-streak{display:block;margin-top:5px;color:#cfe8ff;font-weight:850;font-size:.75rem}.streak-profile-stat{color:#d9c4ff}
+
+  </style>
+<link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Beyblade Points">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 
@@ -841,6 +846,7 @@
       <button class="tab" data-mode="teamTournament">🏆 Camp. equipes</button>
       <button class="tab" data-mode="championTournament">🏅 Torneio do Campeão</button>
       <button class="tab" data-mode="history">📜 Histórico</button>
+      <button class="tab" data-mode="stats">📊 Estatísticas</button>
       <button class="tab" data-mode="developers">👨‍💻 Desenvolvedores do aplicativo</button>
     </nav>
     <section class="setup" aria-label="Configurações">
@@ -888,7 +894,7 @@
     </section>
   </div>
   <div class="celebration" id="celebration" hidden role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
-    <div class="celebrate-box" id="celebrateBox"><div class="victory-crown" id="victoryCrown" aria-hidden="true">👑</div><div class="world-belt-card world-belt-place-1 victory-world-belt" id="worldVictoryBelt" hidden aria-label="Cinturão mundial"><img class="world-belt-image" id="worldVictoryBeltImage" alt=""><span class="world-belt-title" id="worldVictoryBeltLabel"></span><strong class="world-belt-holder-name" id="worldVictoryBeltName" data-no-translate></strong></div><div class="world-belt-card world-belt-place-2 victory-world-belt" id="viceVictoryBelt" hidden aria-label="Cinturão vice-campeão"><img class="world-belt-image" id="viceVictoryBeltImage" alt=""><span class="world-belt-title" id="viceVictoryBeltLabel"></span><strong class="world-belt-holder-name" id="viceVictoryBeltName" data-no-translate></strong></div><div class="world-belt-card world-belt-place-3 victory-world-belt" id="honorVictoryBelt" hidden aria-label="Cinturão de honra do terceiro lugar"><img class="world-belt-image" id="honorVictoryBeltImage" alt=""><span class="world-belt-title" id="honorVictoryBeltLabel"></span><strong class="world-belt-holder-name" id="honorVictoryBeltName" data-no-translate></strong></div><div class="world-belt victory-world-belt legacy-world-victory-belt" id="legacyWorldVictoryBelt" hidden aria-label="Cinturão mundial"><span class="world-belt-wing"></span><span class="world-belt-plate" data-no-translate>CAMPEÃO MUNDIAL</span><span class="world-belt-wing"></span></div><div class="world-belt victory-world-belt vice-victory-belt" id="legacyViceVictoryBelt" hidden aria-label="Cinturão vice-campeão"><span class="world-belt-wing"></span><span class="world-belt-plate" data-no-translate>VICE-CAMPEÃO</span><span class="world-belt-wing"></span></div><div class="world-belt honor-victory-belt" id="legacyHonorVictoryBelt" hidden aria-label="Cinturão de honra do terceiro lugar"><span class="world-belt-wing"></span><span class="world-belt-plate" data-no-translate>HONRA</span><span class="world-belt-wing"></span></div><div class="global-champion-belt" id="globalVictoryBelt" hidden aria-label="Cinturão de Campeão Global"><span class="global-belt-wing"></span><span class="global-belt-plate" data-no-translate>Campeão Global</span><span class="global-belt-wing"></span></div><div class="global-champion-belt global-vice-belt" id="globalViceVictoryBelt" hidden aria-label="Cinturão de Vice-campeão Global"><span class="global-belt-wing"></span><span class="global-belt-plate" data-no-translate>Vice-campeão Global</span><span class="global-belt-wing"></span></div><div class="global-champion-belt global-honor-belt" id="globalHonorVictoryBelt" hidden aria-label="Cinturão de Honra do 3º Global"><span class="global-belt-wing"></span><span class="global-belt-plate" data-no-translate>Honra do 3º Global</span><span class="global-belt-wing"></span></div><div class="victory-kicker">BEYBLADE POINTS (BETA)</div><h2 class="victory-name" id="victoryTitle" data-no-translate></h2><p class="victory-label" id="victoryText" aria-live="polite">VITÓRIA!</p><p class="world-podium-step" id="worldPodiumStep" hidden aria-live="polite"></p><div id="globalEntryNotice" class="global-entry-notice" hidden aria-live="polite"></div><button class="btn btn-main" id="closeVictory">Continuar batalha</button></div>
+    <div class="celebrate-box" id="celebrateBox"><div class="victory-crown" id="victoryCrown" aria-hidden="true">👑</div><div class="world-belt-card world-belt-place-1 victory-world-belt" id="worldVictoryBelt" hidden aria-label="Cinturão mundial"><img class="world-belt-image" id="worldVictoryBeltImage" alt=""><span class="world-belt-title" id="worldVictoryBeltLabel"></span><strong class="world-belt-holder-name" id="worldVictoryBeltName" data-no-translate></strong></div><div class="world-belt-card world-belt-place-2 victory-world-belt" id="viceVictoryBelt" hidden aria-label="Cinturão vice-campeão"><img class="world-belt-image" id="viceVictoryBeltImage" alt=""><span class="world-belt-title" id="viceVictoryBeltLabel"></span><strong class="world-belt-holder-name" id="viceVictoryBeltName" data-no-translate></strong></div><div class="world-belt-card world-belt-place-3 victory-world-belt" id="honorVictoryBelt" hidden aria-label="Cinturão de honra do terceiro lugar"><img class="world-belt-image" id="honorVictoryBeltImage" alt=""><span class="world-belt-title" id="honorVictoryBeltLabel"></span><strong class="world-belt-holder-name" id="honorVictoryBeltName" data-no-translate></strong></div><div class="world-belt victory-world-belt legacy-world-victory-belt" id="legacyWorldVictoryBelt" hidden aria-label="Cinturão mundial"><span class="world-belt-wing"></span><span class="world-belt-plate" data-no-translate>CAMPEÃO MUNDIAL</span><span class="world-belt-wing"></span></div><div class="world-belt victory-world-belt vice-victory-belt" id="legacyViceVictoryBelt" hidden aria-label="Cinturão vice-campeão"><span class="world-belt-wing"></span><span class="world-belt-plate" data-no-translate>VICE-CAMPEÃO</span><span class="world-belt-wing"></span></div><div class="world-belt honor-victory-belt" id="legacyHonorVictoryBelt" hidden aria-label="Cinturão de honra do terceiro lugar"><span class="world-belt-wing"></span><span class="world-belt-plate" data-no-translate>HONRA</span><span class="world-belt-wing"></span></div><div class="global-champion-belt" id="globalVictoryBelt" hidden aria-label="Cinturão de Campeão Global"><span class="global-belt-wing"></span><span class="global-belt-plate" data-no-translate>Campeão Global</span><span class="global-belt-wing"></span></div><div class="global-champion-belt global-vice-belt" id="globalViceVictoryBelt" hidden aria-label="Cinturão de Vice-campeão Global"><span class="global-belt-wing"></span><span class="global-belt-plate" data-no-translate>Vice-campeão Global</span><span class="global-belt-wing"></span></div><div class="global-champion-belt global-honor-belt" id="globalHonorVictoryBelt" hidden aria-label="Cinturão de Honra do 3º Global"><span class="global-belt-wing"></span><span class="global-belt-plate" data-no-translate>Honra do 3º Global</span><span class="global-belt-wing"></span></div><div class="victory-kicker">BEYBLADE POINTS (BETA)</div><h2 class="victory-name" id="victoryTitle" data-no-translate></h2><p class="victory-label" id="victoryText" aria-live="polite">VITÓRIA!</p><p class="world-podium-step" id="worldPodiumStep" hidden aria-live="polite"></p><div id="globalEntryNotice" class="global-entry-notice" hidden aria-live="polite"></div><div class="revanche-choice" id="revancheChoice" hidden><p class="revanche-question" id="revancheQuestion"></p><div class="revanche-actions"><button class="btn btn-main" type="button" id="revancheYes">Sim, lutar outra vez</button><button class="btn" type="button" id="revancheNo">Não</button></div></div><button class="btn btn-main" id="closeVictory">Continuar batalha</button></div>
   </div>
   <div class="draw-animation-overlay" id="drawAnimationModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawAnimationTitle">
     <section class="draw-animation-card"><header class="draw-animation-head"><div><span class="draw-animation-kicker">🎲 BEYBLADE POINTS</span><h2 id="drawAnimationTitle">Sorteio dos confrontos</h2></div><button class="draw-animation-cancel" id="drawAnimationCancel" type="button" aria-label="Cancelar sorteio">×</button></header><div class="draw-animation-stage" id="drawAnimationStage"></div></section>
@@ -961,7 +967,7 @@
   }
   let state = {
     mode: 'free', target: 5, players: [], teams: emptyTeams(), teamSize: 2, teamPool: [], teamAssignmentMode: 'manual', teamDraftIds: initialRandomTeams.slice(), teamDrawReady: false,
-    tournamentDrawMode: 'random', tournamentScoringMode: 'automatic', manualTournamentOrder: [], rounds: [], champion: null, runnerUp: null, thirdPlaceMatch: null, finalRanking: [], history: [], activeHistoryId: null, activeMode: null, historyViewId: null,
+    tournamentDrawMode: 'random', tournamentScoringMode: 'automatic', manualTournamentOrder: [], rounds: [], champion: null, runnerUp: null, thirdPlaceMatch: null, finalRanking: [], history: [], activeHistoryId: null, activeMode: null, historyViewId: null, winStreaks: [],
     worldChampion: null, worldVice: null, worldRanking: [], worldRankingComplete: false, worldPreviousChampion: null, worldBackup: null,
     worldEvents: [], currentWorldEventId: null, worldTitleChallenge: null, worldStatsOverrides: [], globalRankingUnlocked: false, globalRankingStartedAt: 0, globalRankingActivationEventId: null, globalManualEntries: [], globalQualifierRecords: [], globalPointAdjustments: [], globalRankingExclusions: [], globalRankingBackup: null, globalRankingSwapBackup: null,
     championTournamentChampion: null, championTournamentRanking: [], championTournamentRoster: [], championTournamentEvents: [], championTournamentPhase: 'idle', championTournamentEventKind: null, championTournamentTitleHolder: null, championTournamentTitleHolderId: null, championTournamentChallengerId: null, leagueSeasons: [], activeLeagueSeasonId: null
@@ -984,6 +990,7 @@
       state.teamPool = Array.isArray(saved.teamPool) ? saved.teamPool : [];
       state.rounds = Array.isArray(saved.rounds) ? saved.rounds : [];
       state.history = Array.isArray(saved.history) ? saved.history : [];
+      state.winStreaks = Array.isArray(saved.winStreaks) ? saved.winStreaks.filter(x=>x&&x.key).map(x=>({key:String(x.key),current:Math.max(0,Number(x.current)||0),best:Math.max(0,Number(x.best)||0)})) : [];
     }
   } catch (_) { state.teams = emptyTeams(); state.players = []; state.history = []; }
   state.worldChampion = normalizeWorldProfile(state.worldChampion);
@@ -2058,9 +2065,9 @@
     return `<div class="points">${series.scoring.map(item=>`<button class="point-btn series-score-btn" data-action="series-score" data-key="${key}" data-points="${item.points}" data-score-type="${item.id}" ${disabled?'disabled':''}>＋ ${translateText(item.label)} · ${item.points}</button>`).join('')}</div>`;
   }
 
-  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  const clone = value => JSON.parse(JSON.stringify(value));
   const gameModes = ['free', 'tournament', 'worldTournament', 'worldTitleChallenge', 'teams', 'teamTournament', 'championTournament'];
-  const modeLabel = mode => ({ free: 'Batalha livre', league: 'Modo Liga', tournament: 'Campeonato individual', worldTournament: 'Campeonato Mundial', worldTitleChallenge: 'Desafio pelo título mundial', worldRanking: 'Ranking Mundial', globalRanking: 'Ranking Global', teams: 'Batalha de equipes', teamTournament: 'Campeonato de equipes', championTournament: 'Torneio do Campeão', developers: 'Desenvolvedores do aplicativo' }[mode] || 'Batalha');
+  const modeLabel = mode => ({ stats: 'Estatísticas', free: 'Batalha livre', league: 'Modo Liga', tournament: 'Campeonato individual', worldTournament: 'Campeonato Mundial', worldTitleChallenge: 'Desafio pelo título mundial', worldRanking: 'Ranking Mundial', globalRanking: 'Ranking Global', teams: 'Batalha de equipes', teamTournament: 'Campeonato de equipes', championTournament: 'Torneio do Campeão', developers: 'Desenvolvedores do aplicativo' }[mode] || 'Batalha');
   const goal = () => Math.max(1, Math.floor(Number(targetInput.value) || Number(state.target) || 1));
   function say(text, style = '') {
     clearTimeout(statusTimer);
@@ -2417,6 +2424,7 @@
     if (state.activeHistoryId && state.history.some(item => item.id === state.activeHistoryId)) return;
     const mode = state.mode;
     if (!gameModes.includes(mode)) return;
+    state.lastDetachedBattleComplete=false;
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     state.activeHistoryId = id; state.activeMode = mode;
     state.history.unshift({ id, mode, status: 'incomplete', createdAt: Date.now(), updatedAt: Date.now(), snapshot: null });
@@ -2431,7 +2439,7 @@
     entry.status = snapshotWinner(entry.snapshot) ? 'completed' : 'incomplete';
   }
   function detachHistory() {
-    if (state.activeHistoryId) updateHistory();
+    if (state.activeHistoryId) { updateHistory(); const entry=state.history.find(item=>item.id===state.activeHistoryId); state.lastDetachedBattleComplete=!!(entry&&historyIsComplete(entry)); }
     state.activeHistoryId = null; state.activeMode = null;
   }
   function syncActiveBackupRecord() {
@@ -2774,6 +2782,10 @@
       bit.style.setProperty('--rotate', `${Math.random() * 180}deg`); box.appendChild(bit);
     }
     currentVictory = { name, isTeam, tournamentChampion, worldAnnouncement: safeWorldTitleAnnouncement, battleVictory: safeBattleVictory, standingTitle: safeStandingTitle, globalEntry: safeGlobalEntry };
+    const revancheChoice=$('#revancheChoice'),closeVictoryButton=$('#closeVictory'),freeWinner=state.mode==='free'&&!isTeam?state.players.find(player=>Number(player.score)>=goal()):null;
+    const freeLoser=freeWinner?state.players.find(player=>Number(player.id)!==Number(freeWinner.id)):null;
+    if(freeWinner&&freeLoser&&state.players.length===2){revancheChoice.hidden=true;$('#revancheQuestion').textContent=`${getCurrentWinStreak('blader',freeWinner.name)} vitória(s) seguida(s). Quer lutar outra vez com ${participantLabel(freeLoser)}?`;closeVictoryButton.hidden=false;}else{revancheChoice.hidden=true;closeVictoryButton.hidden=false;}
+
     celebration.classList.toggle('world-celebration', isWorldChampion); celebration.classList.toggle('vice-celebration', isWorldVice); celebration.classList.toggle('honor-celebration', isWorldHonor);
     celebration.classList.toggle('global-champion-celebration', isGlobalChampion); celebration.classList.toggle('global-vice-celebration', isGlobalVice); celebration.classList.toggle('global-honor-celebration', isGlobalHonor); celebration.classList.toggle('world-crowning-showcase', worldCoronation);
     celebration.hidden = false; renderWinnerAnimation(name, isTeam, true, tournamentChampion, safeWorldTitleAnnouncement, safeBattleVictory, safeStandingTitle, safeGlobalEntry);
@@ -2795,8 +2807,8 @@
     if (!state.players.length) return '<div class="empty">A arena está vazia.<br>Adicione bladers para começar!</div>';
     return `<div class="players">${state.players.map((p, i) => {
       const won = champ && champ.id === p.id, percent = Math.min(100, Math.round(p.score / limit * 100));
-      const displayName = participantLabel(p), glow = i % 2 ? '#a83dff38' : '#ff315738';
-      return `<article class="card${won ? ' winner' : ''}" style="--glow:${glow}"><div class="card-top"><div class="player-name" data-no-translate title="${esc(displayName)}">${esc(displayName)}</div><button class="remove" data-action="remove-player" data-id="${p.id}" aria-label="Remover ${esc(displayName)}">×</button></div><div class="score-line"><span class="score">${p.score}</span><span class="score-unit">${p.score === 1 ? 'ponto' : 'pontos'}</span></div><div class="track"><i style="width:${percent}%"></i></div>${renderSeriesScoreButtons(`player:${p.id}`, !!champ)}<div class="minus-row">${minusControl('minus-player', p.id, undefined, p.score)}</div>${won ? '<div class="winner-label">✦ Campeão da batalha ✦</div>' : ''}</article>`;
+      const displayName = participantLabel(p), glow = i % 2 ? '#a83dff38' : '#ff315738', streak = getCurrentWinStreak('blader', p.name), streakTier = streak > 20 ? 'purple' : streak >= 10 ? 'red' : streak > 0 ? 'blue' : '';
+      return `<article class="card${won ? ' winner' : ''}${streakTier ? ` win-streak win-streak-${streakTier}` : ''}" style="--glow:${glow};--streak-level:${Math.min(9, streak)}"><div class="card-top"><div class="player-name" data-no-translate title="${esc(displayName)}">${esc(displayName)}</div><button class="remove" data-action="remove-player" data-id="${p.id}" aria-label="Remover ${esc(displayName)}">×</button></div>${streak ? `<div class="win-streak-label win-streak-label-${streakTier}">🔥 ${streak} vitória${streak === 1 ? '' : 's'} seguida${streak === 1 ? '' : 's'}</div>` : ''}<div class="score-line"><span class="score">${p.score}</span><span class="score-unit">${p.score === 1 ? 'ponto' : 'pontos'}</span></div><div class="track"><i style="width:${percent}%"></i></div>${renderSeriesScoreButtons(`player:${p.id}`, !!champ)}<div class="minus-row">${minusControl('minus-player', p.id, undefined, p.score)}</div>${won ? '<div class="winner-label">✦ Campeão da batalha ✦</div>' : ''}</article>`;
     }).join('')}</div>`;
   }
   function renderFree() {
@@ -3288,6 +3300,40 @@
     };
     content.innerHTML = `<section class="panel developers-intro"><h3>${translateText('Desenvolvedores do aplicativo')}</h3><p>${translateText('Acompanhe os perfis para ver novidades do aplicativo.')}</p></section><div class="developer-grid">${card('ldn')}${card('ndl')}</div><p class="developer-note">${translateText('O TikTok Lite usa o mesmo perfil; o celular pode abrir o app compatível.')}</p>`;
   }
+  function statsIdentity(value) { return String(value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR'); }
+  function completedBattleRecords() { return (Array.isArray(state.history)?state.history:[]).filter(entry=>entry&&entry.mode==='free'&&historyIsComplete(entry)&&entry.snapshot&&Array.isArray(entry.snapshot.players)&&entry.snapshot.players.length===2).slice().sort((a,b)=>Number(b.updatedAt||b.createdAt||0)-Number(a.updatedAt||a.createdAt||0)); }
+  function battleResultParticipants(entry) {
+    const snap=entry.snapshot||{},mode=entry.mode||snap.mode,people=[];
+    const push=(person,won)=>{if(!person)return;const blader=String(person.name||'').trim(),bey=String(person.beyName||'').trim();if(blader||bey)people.push({blader,bey,isWinner:!!won});};
+    if(mode==='teams'||mode==='teamTournament'){
+      const teams=Array.isArray(snap.teams)?snap.teams:[];
+      const winner=mode==='teamTournament'?teams.find(t=>t.id===snap.champion):teams.find(t=>Number(t.score)>=Number(snap.target||1));
+      for(const team of teams)for(const member of (team.members||[]))push(member,!!winner&&team.id===winner.id);
+    }else{
+      const players=Array.isArray(snap.players)?snap.players:[];
+      let winner=(mode==='tournament'||mode==='worldTournament'||mode==='championTournament')?players.find(x=>Number(x.id)===Number(snap.champion)):players.find(x=>Number(x.score)>=Number(snap.target||1));
+      for(const player of players)push(player,!!winner&&Number(player.id)===Number(winner.id));
+    }
+    return people;
+  }
+  function buildBattleStatistics(){
+    const bladers=new Map(),beys=new Map(),records=completedBattleRecords();
+    records.forEach(entry=>battleResultParticipants(entry).forEach(p=>{
+      [[bladers,p.blader],[beys,p.bey]].forEach(([map,name])=>{const id=statsIdentity(name);if(!id)return;if(!map.has(id))map.set(id,{label:name,wins:0,losses:0,streak:0,bestStreak:0,appearances:0});const row=map.get(id);row.appearances++;if(p.isWinner)row.wins++;else row.losses++;});
+    }));
+    [[bladers,'blader'],[beys,'bey']].forEach(([map,kind])=>{for(const [id,row] of map){let current=0,best=0,seen=true;for(const entry of records){const p=battleResultParticipants(entry).find(x=>statsIdentity(kind==='blader'?x.blader:x.bey)===id);if(!p)continue;if(!p.isWinner)break;current++;}row.streak=kind==='blader'?getWinStreakRecord(row.label).current:current;current=0;for(const entry of records){const p=battleResultParticipants(entry).find(x=>statsIdentity(kind==='blader'?x.blader:x.bey)===id);if(!p)continue;if(p.isWinner){current++;best=Math.max(best,current);}else current=0;}row.bestStreak=kind==='blader'?getWinStreakRecord(row.label).best:best;}});
+    const sort=(a,b)=>b.wins-a.wins||b.streak-a.streak||a.label.localeCompare(b.label,appLanguage);
+    return {bladers:[...bladers.values()].sort(sort),beys:[...beys.values()].sort(sort),records};
+  }
+  function streakKey(name){return statsIdentity(name);}
+  function getWinStreakRecord(name){const key=streakKey(name);return (state.winStreaks||[]).find(x=>x.key===key)||{key,current:0,best:0};}
+  function getCurrentWinStreak(kind,name){return kind==='blader'?getWinStreakRecord(name).current:0;}
+  function getBestWinStreak(name){return getWinStreakRecord(name).best||0;}
+  function winStreakSummary(name){const r=getWinStreakRecord(name);return `🔥 ${r.current||0} seguidas · recorde ${r.best||0}`;}
+  function recordFreeBattleWin(winner,loser){state.winStreaks=Array.isArray(state.winStreaks)?state.winStreaks:[];const winKey=streakKey(winner?.name),loseKey=streakKey(loser?.name);if(winKey){let r=state.winStreaks.find(x=>x.key===winKey);if(!r){r={key:winKey,current:0,best:0};state.winStreaks.push(r);}r.current++;r.best=Math.max(r.best,r.current);}if(loseKey&&loseKey!==winKey){let r=state.winStreaks.find(x=>x.key===loseKey);if(!r){r={key:loseKey,current:0,best:0};state.winStreaks.push(r);}r.current=0;}}
+  function renderStatsRows(rows,kind){if(!rows.length)return `<p class="stats-empty">Ainda não há resultados concluídos para ${kind==='blader'?'bladers':'Beys'}.</p>`;return `<div class="stats-table-wrap"><table class="stats-table"><thead><tr><th>${kind==='blader'?'Blader':'Bey'}</th><th>Vitórias</th><th>Derrotas</th><th>Aproveitamento</th><th>Sequência atual</th><th>Recorde</th><th>Participações</th></tr></thead><tbody>${rows.map(x=>`<tr><th scope="row" data-no-translate>${esc(x.label)}</th><td>${x.wins}</td><td>${x.losses}</td><td>${x.appearances ? Math.round(100*x.wins/x.appearances) : 0}%</td><td>${x.streak?`🔥 ${x.streak}`:'—'}</td><td>${x.bestStreak||'—'}</td><td>${x.appearances}</td></tr>`).join('')}</tbody></table></div>`;}
+  function renderBattleStatistics(){const s=buildBattleStatistics();content.innerHTML=`<section class="panel statistics-intro"><h3>📊 Estatísticas dos bladers e dos Beys</h3><p>Vitórias, derrotas, sequência atual e recorde nas batalhas livres concluídas entre dois jogadores.</p><p><strong>${s.records.length}</strong> batalhas livres analisadas. Campeonatos, liga e equipes ainda não são contabilizados; o histórico guarda até 100 batalhas.</p></section><section class="panel statistics-panel"><h3>Bladers</h3>${renderStatsRows(s.bladers,'blader')}</section><section class="panel statistics-panel"><h3>Beys</h3>${renderStatsRows(s.beys,'bey')}</section><p class="hint statistics-storage-note">Os dados ficam neste aparelho e acompanham os backups normais.</p>`;}
+
   function syncUI() {
     resetDynamicDropdownControllers();
     applySeriesTheme();
@@ -3295,9 +3341,9 @@
     const teamMode = state.mode === 'teams' || state.mode === 'teamTournament';
     const tournamentMode = state.mode === 'tournament' || state.mode === 'worldTournament' || state.mode === 'championTournament';
     const scoringTournamentMode = tournamentMode || state.mode === 'teamTournament';
-    const historyMode = state.mode === 'history', worldRankingMode = state.mode === 'worldRanking', worldTitleChallengeMode = state.mode === 'worldTitleChallenge', globalRankingMode = state.mode === 'globalRanking', developersMode = state.mode === 'developers';
+    const statsMode = state.mode === 'stats', historyMode = state.mode === 'history', worldRankingMode = state.mode === 'worldRanking', worldTitleChallengeMode = state.mode === 'worldTitleChallenge', globalRankingMode = state.mode === 'globalRanking', developersMode = state.mode === 'developers';
     const championBrowseMode = state.mode === 'championTournament' && (championTournamentView === 'ranking' || championTournamentView === 'challenge' || !['setup', 'initial', 'qualifier', 'titleMatch'].includes(state.championTournamentPhase));
-    const browseMode = historyMode || worldRankingMode || worldTitleChallengeMode || globalRankingMode || developersMode || championBrowseMode || (state.mode === 'league' && !!activeLeagueSeason());
+    const browseMode = statsMode || historyMode || worldRankingMode || worldTitleChallengeMode || globalRankingMode || developersMode || championBrowseMode || (state.mode === 'league' && !!activeLeagueSeason());
     const worldRankingTab = $('.world-ranking-tab');
     worldRankingTab.classList.toggle('unavailable', !state.worldChampion);
     worldRankingTab.setAttribute('aria-disabled', 'false');
@@ -3320,7 +3366,7 @@
     $('#nameField').querySelector('label').textContent = teamMode ? 'Nome do integrante' : 'Nome do blader';
     nameInput.placeholder = 'Ex.: Valt Aoi'; beyInput.placeholder = 'Ex.: Valtryek';
     teamSizeSelect.value = String(state.teamSize);
-    $('#arenaTitle').textContent = ({ free: '⚡ BATALHA LIVRE', league: '🏁 MODO LIGA', tournament: '🏆 CAMPEONATO', worldTournament: '🌍 CAMPEONATO MUNDIAL', worldTitleChallenge: '⚔️ DESAFIO PELO TÍTULO', worldRanking: '🌍 RANKING MUNDIAL', globalRanking: '🌐 RANKING GLOBAL', teams: '👥 EQUIPES', teamTournament: '🏆 CAMPEONATO DE EQUIPES', championTournament: '🏅 TORNEIO DO CAMPEÃO', history: '📜 HISTÓRICO', developers: '👨‍💻 Desenvolvedores do aplicativo' })[state.mode];
+    $('#arenaTitle').textContent = ({ free: '⚡ BATALHA LIVRE', league: '🏁 MODO LIGA', tournament: '🏆 CAMPEONATO', worldTournament: '🌍 CAMPEONATO MUNDIAL', worldTitleChallenge: '⚔️ DESAFIO PELO TÍTULO', worldRanking: '🌍 RANKING MUNDIAL', globalRanking: '🌐 RANKING GLOBAL', teams: '👥 EQUIPES', teamTournament: '🏆 CAMPEONATO DE EQUIPES', championTournament: '🏅 TORNEIO DO CAMPEÃO', history: '📜 HISTÓRICO', stats: '📊 ESTATÍSTICAS', developers: '👨‍💻 Desenvolvedores do aplicativo' })[state.mode];
     $('#goalText').textContent = `${goal()} ${goal() === 1 ? 'ponto' : 'pontos'}`;
     if (state.mode === 'free') renderFree();
     else if (state.mode === 'tournament' || state.mode === 'worldTournament') renderTournament(false);
@@ -3332,6 +3378,7 @@
     else if (state.mode === 'worldTitleChallenge') renderWorldTitleChallenge();
     else if (state.mode === 'globalRanking') renderGlobalRanking();
     else if (state.mode === 'developers') renderDevelopers();
+    else if (state.mode === 'stats') renderBattleStatistics();
     else renderHistory();
     initDynamicDropdownControllers();
     applyLanguage(); renderMusicUi(); updateAddButtonLabel();
@@ -3340,7 +3387,7 @@
     if (mode === 'globalRanking') ensureGlobalRanking();
     if (state.mode === 'worldTitleChallenge' && state.worldTitleChallenge?.status === 'active' && mode !== 'worldTitleChallenge') { say('Termine a batalha pelo título antes de trocar de aba.'); return; }
     if (mode === state.mode || tabTransitioning || drawAnimationActive) return;
-    const order = ['free', 'tournament', 'league', 'worldTournament', 'worldRanking', 'worldTitleChallenge', 'globalRanking', 'teams', 'teamTournament', 'championTournament', 'history', 'developers'], previousMode = state.mode;
+    const order = ['free', 'tournament', 'league', 'worldTournament', 'worldRanking', 'worldTitleChallenge', 'globalRanking', 'teams', 'teamTournament', 'championTournament', 'history', 'stats', 'developers'], previousMode = state.mode;
     const from = order.indexOf(previousMode), to = order.indexOf(mode);
     const forward = to >= from, outClass = forward ? 'tab-transition-out-left' : 'tab-transition-out-right';
     const inClass = forward ? 'tab-transition-in-right' : 'tab-transition-in-left';
@@ -3354,7 +3401,7 @@
     setTimeout(() => {
       surfaces.forEach(node => node.classList.remove(outClass));
       if (state.activeHistoryId) detachHistory();
-      else if (state.rounds.length || state.players.some(player => player.score > 0) || state.teams.some(team => team.score > 0)) { startHistory(); detachHistory(); }
+      else if ((state.rounds.length || state.players.some(player => player.score > 0) || state.teams.some(team => team.score > 0)) && !state.lastDetachedBattleComplete) { startHistory(); detachHistory(); }
       if (previousMode === 'championTournament' && mode !== 'championTournament' && ['initial', 'qualifier', 'titleMatch'].includes(state.championTournamentPhase)) { state.championTournamentPhase = 'idle'; state.championTournamentEventKind = null; state.championTournamentTitleHolder = null; state.championTournamentTitleHolderId = null; state.championTournamentChallengerId = null; }
       if (mode === 'championTournament' && previousMode !== 'championTournament') { championTournamentView = 'menu'; championTournamentSelectedKeys.clear(); }
       state.rounds = []; state.champion = null; state.runnerUp = null; state.thirdPlaceMatch = null; state.finalRanking = [];
@@ -3883,7 +3930,7 @@
       const nameClass = place === 1 ? 'global-name-champion' : place === 2 ? 'global-name-vice' : place === 3 ? 'global-name-third' : 'global-name-participant';
       const belt = place === 1 ? globalChampionBeltMarkup() : place === 2 ? globalViceBeltMarkup() : place === 3 ? globalHonorBeltMarkup() : '';
       const coronation = coronationByKey.get(item.key), coronationBadge = coronation ? `<span class="global-coronation-badge global-coronation-${coronationMaterials[coronation.coronationOrder]}">◆ ${translateText(coronationNames[coronation.coronationOrder])}</span>` : '';
-      return `<li class="global-ranking-row global-rank-${place}">${globalMedalMarkup(place)}<div class="global-ranking-main"><strong class="${nameClass}" data-no-translate>${esc(name)}</strong>${coronationBadge}${bey}<span class="global-points">${translateText('Pontos Globais')}: <strong>${item.points}</strong></span>${belt}</div></li>`;
+      return `<li class="global-ranking-row global-rank-${place}">${globalMedalMarkup(place)}<div class="global-ranking-main"><strong class="${nameClass}" data-no-translate>${esc(name)}</strong>${coronationBadge}${bey}<span class="global-points">${translateText('Pontos Globais')}: <strong>${item.points}</strong></span><span class="ranking-win-streak">${winStreakSummary(name)}</span>${belt}</div></li>`;
     }).join('');
     const adjustmentOptions = ranking.map((item, index) => `<button class="dropdown-option" type="button" role="option" data-value="${index}" aria-selected="${index === 0}" data-no-translate>${esc(item.name || item.beyName || translateText('Blader'))}${item.name && item.beyName ? ` · ${esc(item.beyName)}` : ''}</button>`).join('');
     const adjustmentSelectOptions = ranking.map((item, index) => `<option value="${index}" data-no-translate>${esc(item.name || item.beyName || translateText('Blader'))}${item.name && item.beyName ? ` · ${esc(item.beyName)}` : ''}</option>`).join('');
@@ -3986,7 +4033,7 @@
     const stats = worldCareerStats(item), fourthPlus = worldOtherPlacementCount(item);
     const belt = place === 1 ? worldBeltMarkup('', name) : place === 2 ? worldViceBeltMarkup('', name) : place === 3 ? worldHonorBeltMarkup('', name) : '';
     const stat = (label, count, className) => `<article class="world-profile-stat ${className}"><span>${translateText(label)}${className === 'third' ? ` · ${translateText('HONRA')}` : ''}</span><strong>${count}</strong><small>${translateText('vezes')}</small></article>`;
-    content.innerHTML = `<section class="panel world-profile-view"><button class="btn btn-small world-profile-back" type="button" data-world-profile-back>← ${translateText('Voltar ao Ranking Mundial')}</button><div class="world-profile-header"><div class="world-profile-position">${worldRankingIcon(place)}<strong>${place}º</strong></div><div class="world-profile-heading"><span class="world-profile-overline">${translateText('Perfil do blader')}</span><h3 class="${nameClass}" data-no-translate>${esc(name)}</h3><span class="world-ranking-role">${translateText(role)}</span><div class="world-profile-detail"><span>${translateText('Beyblade:')}</span><strong data-no-translate>${esc(item.beyName || '—')}</strong></div><div class="world-profile-current-rank"><span>${translateText('Posição atual')}:</span> <strong>${place}º</strong></div></div></div>${belt}${place > 1 ? `<button class="btn btn-main world-title-challenge-request" type="button" data-action="world-title-challenge-request" data-profile-key="${esc(worldProfileKey(item))}" ${['pending','active'].includes(state.worldTitleChallenge?.status) ? 'disabled' : ''}>⚔️ ${translateText('Desafiar o campeão mundial')}</button>` : ''}${worldTitleChallengePanel()}<section class="panel world-profile-career"><h4>🏆 ${translateText('Títulos e colocações mundiais')}</h4><p>${translateText('Estatísticas de campeonatos concluídos.')}</p><div class="world-profile-stat-grid">${stat('Títulos de campeão mundial', stats.titles, 'champion')}${stat('Vice-campeonatos', stats.vice, 'vice')}${stat('Terceiros lugares', stats.third, 'third')}${stat('Colocações de 4º em diante', fourthPlus, 'participant')}</div></section></section>`;
+    content.innerHTML = `<section class="panel world-profile-view"><button class="btn btn-small world-profile-back" type="button" data-world-profile-back>← ${translateText('Voltar ao Ranking Mundial')}</button><div class="world-profile-header"><div class="world-profile-position">${worldRankingIcon(place)}<strong>${place}º</strong></div><div class="world-profile-heading"><span class="world-profile-overline">${translateText('Perfil do blader')}</span><h3 class="${nameClass}" data-no-translate>${esc(name)}</h3><span class="world-ranking-role">${translateText(role)}</span><div class="world-profile-detail"><span>${translateText('Beyblade:')}</span><strong data-no-translate>${esc(item.beyName || '—')}</strong></div><div class="world-profile-current-rank"><span>${translateText('Posição atual')}:</span> <strong>${place}º</strong></div><div class="world-profile-current-rank streak-profile-stat"><span>Vitórias seguidas:</span> <strong>${getCurrentWinStreak('blader',name)}</strong><span> · recorde:</span> <strong>${getBestWinStreak(name)}</strong></div></div></div>${belt}${place > 1 ? `<button class="btn btn-main world-title-challenge-request" type="button" data-action="world-title-challenge-request" data-profile-key="${esc(worldProfileKey(item))}" ${['pending','active'].includes(state.worldTitleChallenge?.status) ? 'disabled' : ''}>⚔️ ${translateText('Desafiar o campeão mundial')}</button>` : ''}${worldTitleChallengePanel()}<section class="panel world-profile-career"><h4>🏆 ${translateText('Títulos e colocações mundiais')}</h4><p>${translateText('Estatísticas de campeonatos concluídos.')}</p><div class="world-profile-stat-grid">${stat('Títulos de campeão mundial', stats.titles, 'champion')}${stat('Vice-campeonatos', stats.vice, 'vice')}${stat('Terceiros lugares', stats.third, 'third')}${stat('Colocações de 4º em diante', fourthPlus, 'participant')}</div></section></section>`;
   }
   function renderWorldRanking() {
     if (worldProfileViewKey) { const selected = state.worldRanking.find(item => worldProfileKey(item) === worldProfileViewKey); if (selected) { renderWorldProfileDetails(selected); return; } worldProfileViewKey = null; }
@@ -4013,7 +4060,7 @@
       const nameClass = item.place === 1 ? 'world-name-champion' : item.place === 2 ? 'world-name-vice' : item.place === 3 ? 'world-name-third' : item.place >= 4 ? 'world-name-bronze' : '';
       const belt = item.place === 1 ? worldBeltMarkup('', name) : item.place === 2 ? worldViceBeltMarkup('', name) : item.place === 3 ? worldHonorBeltMarkup('', name) : '';
       const profileKey = esc(worldProfileKey(item));
-      return `<li class="world-ranking-row world-rank-${item.place}">${worldRankingIcon(item.place)}<div class="world-ranking-main"><button class="world-profile-open ${nameClass}" type="button" data-world-profile-open="${profileKey}" data-skip-click-sfx data-no-translate>${esc(name)} <span aria-hidden="true">↗</span></button>${bey}<span class="world-ranking-role">${translateText(role)}</span>${belt}</div></li>`;
+      return `<li class="world-ranking-row world-rank-${item.place}">${worldRankingIcon(item.place)}<div class="world-ranking-main"><button class="world-profile-open ${nameClass}" type="button" data-world-profile-open="${profileKey}" data-skip-click-sfx data-no-translate>${esc(name)} <span aria-hidden="true">↗</span></button>${bey}<span class="world-ranking-role">${translateText(role)}</span><span class="ranking-win-streak">${winStreakSummary(name)}</span>${belt}</div></li>`;
     }).join('');
     const careerOptions = ranking.map((item, index) => {
       const name = item.name || item.beyName || translateText('Blader'), bey = item.name && item.beyName ? ` · ${item.beyName}` : '', label = `${Number(item.place) || index + 1}º — ${name}${bey}`;
@@ -4342,6 +4389,7 @@
       if (!player || state.players.some(item => item.score >= limit) || (state.mode === 'worldTitleChallenge' && state.worldTitleChallenge?.status !== 'active')) return;
       startHistory(); player.score = Math.min(limit, player.score + amount);
       if (player.score >= limit && state.mode === 'worldTitleChallenge') finishWorldTitleChallenge(player);
+      if(player.score>=limit&&state.mode==='free'&&state.players.length===2){const opponent=state.players.find(p=>p.id!==player.id);if(opponent)recordFreeBattleWin(player,opponent);}
       save(); syncUI();
       if (player.score >= limit) celebr(participantLabel(player), false, false, '', '', battleStandingTitle(player));
       return;
@@ -4366,6 +4414,7 @@
     if(!player||state.players.some(item=>Number(item.score)>=limit))return;
     startHistory();player.score=Math.min(limit,(Number(player.score)||0)+amount);
     if(player.score>=limit&&state.mode==='worldTitleChallenge'&&state.worldTitleChallenge?.status==='active')finishWorldTitleChallenge(player);
+    if(player.score>=limit&&state.mode==='free'&&state.players.length===2){const opponent=state.players.find(p=>p.id!==player.id);if(opponent)recordFreeBattleWin(player,opponent);}
     save();syncUI();
     if(player.score>=limit)celebr(participantLabel(player),false,false,'','',battleStandingTitle(player));
     else say(`${participantLabel(player)} · ${label} +${amount}`);
@@ -4925,9 +4974,19 @@
       picker.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
     });
   });
+  $('#revancheYes')?.addEventListener('click',()=>{
+    const winner=state.players.find(player=>Number(player.score)>=goal()),loser=winner?state.players.find(player=>Number(player.id)!==Number(winner.id)):null;
+    if(!winner||!loser){closeCelebration();return;}
+    const nextPlayers=[winner,loser].map(player=>({...player,score:0}));
+    detachHistory();state.players=nextPlayers;state.rounds=[];state.champion=null;state.runnerUp=null;state.thirdPlaceMatch=null;state.finalRanking=[];state.historyViewId=null;
+    save();syncUI();closeCelebration();say(`Nova batalha: ${participantLabel(winner)} × ${participantLabel(loser)}. A sequência continua; o placar foi zerado.`);
+  });
+  $('#revancheNo')?.addEventListener('click',()=>{closeCelebration();syncUI();});
   $('#closeVictory').addEventListener('click', () => {
     if (worldPodiumSequence?.phase === 'champion') { showWorldPodiumVice(); return; }
     if (worldPodiumSequence?.phase === 'vice' && worldPodiumSequence.thirdProfile) { showWorldPodiumThird(); return; }
+    const winner=state.mode==='free'&&state.players.length===2?state.players.find(p=>Number(p.score)>=goal()):null;
+    if(winner){$('#closeVictory').hidden=true;$('#revancheChoice').hidden=false;$('#victoryText').textContent='SEQUÊNCIA DE VITÓRIAS';$('#revancheYes').focus();return;}
     closeCelebration();
   });
   celebration.addEventListener('click', event => { if (event.target === celebration) closeCelebration(); });
